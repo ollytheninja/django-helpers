@@ -13,7 +13,7 @@ authors = [
     { name = "Olly Ewert", email = "olly@teapot.nz" },
 ]
 dependencies = [
-    "django>=6.0",
+    "django>=6.1.4",
 ]
 
 classifiers = [
