@@ -18,12 +18,12 @@ dependencies = [
 
 classifiers = [
     "Framework :: Django",
-    "Framework :: Django :: 5",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 
 [project.optional-dependencies]
@@ -44,7 +44,8 @@ addopts = "--strict-markers"
 
 [tool.ruff]
 line-length = 100
-target-version = "py315"
+# Preserve parentheses around multiple exception types.
+target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "DJ"]

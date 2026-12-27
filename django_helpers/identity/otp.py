@@ -46,7 +46,11 @@ def _setting(name: str, default: int) -> int:
 
 
 def _rate_limit(scope: str, value: str, limit: int, now) -> None:
-    key = salted_hmac("django_helpers.identity.otp-rate-limit.v1", f"{scope}:{value}").hexdigest()
+    key = salted_hmac(
+        "django_helpers.identity.otp-rate-limit.v1",
+        f"{scope}:{value}",
+        algorithm="sha256",
+    ).hexdigest()
     window_start = now.replace(minute=0, second=0, microsecond=0)
     bucket, _ = EmailOTPRateLimitBucket.objects.select_for_update().get_or_create(
         key=key,
@@ -130,7 +134,7 @@ def consume_email_otp(request, code: str) -> EmailOTPChallenge | None:
         return None
     try:
         challenge = EmailOTPChallenge.objects.select_for_update().get(pk=challenge_id)
-    except EmailOTPChallenge.DoesNotExist, TypeError, ValueError:
+    except (EmailOTPChallenge.DoesNotExist, TypeError, ValueError):
         return None
     now = timezone.now()
     max_attempts = _setting("EMAIL_OTP_MAX_ATTEMPTS", 5)
